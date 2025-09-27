@@ -1,0 +1,158 @@
+1. Checked version on my git 
+
+git --version
+
+2. Repository -> Folders ke naam, check folder status
+
+chaitanya@chaitanya-Inspiron-3501:~/gitlecture$ git status
+fatal: not a git repository (or any of the parent directories): .git
+
+we will keep track for directorie named one.
+
+git config --global user.email "chaitanyapaigude1216@gmail.com" --> to store the details of owner for wherever u use git
+git config --global user.name "Anny-1216"
+
+to check config detais!
+
+git config list
+
+
+3. Always use git status so that existing ones not hampered
+then do -> git init
+
+ls -la (linux lists all hidden files too)
+
+write -> add -> commit
+
+init->add->commit
+
+donr forget commit -m "message"
+
+4. Git behind the scenes
+commit object -->tree object --> blob object.
+
+
+due to git interface we can easily add git add , or else we need to generate
+sha256 key aas hash ,lly manage tree head and then pointing the first
+object to head.
+
+5. Git branches
+
+Head pointer -> whichever branch you are working,
+when u uses git branch it returns whichever branch you are currently working on and lists all existing
+git branch bug-fix -> creates new branch with whatever name u give , * symbols ur cwb
+
+git switch to bug-fix switches the branch.
+
+each commit done wrt branch remains in it.
+
+git switch -c darkmode(its like append , if not exist creates branch else switches)
+
+git checkout branch_name ( if any branch exists with its name and shifts to it if exists)
+
+
+#Merging
+
+git graph tool -> helps visualize our branches.
+
+git merge good_branch -> merges branch with master( when works on only branched)
+
+git merge b (where fixing on branch b and also master )
+
+merge conflct on same directory and file
+
+1)using vs codes feature
+2)manually
+
+till then git merege --abort
+
+git branch -d deletes branch
+
+
+
+6. diff stash tag
+
+
+diff is a informatory command like git log,tells smthing abt difference
+
+git diff ->nthng
+git diff --stashing
+
+---,+++  marking /denotion for file name
+@ indicates line number in the files
+
+git diff branch1..branch2
+git diff commitid1..commitid2
+
+
+
+stash
+git stash -> store in temp location
+before changing branch u need to commit or else stash so that changes must not get losh
+
+Yes, git add . is a staging command. It adds all changes in the current directory and its subdirectories to the staging area (also known as the index), preparing them for the next commit.
+After using git add ., you have two primary options before switching to another branch:
+
+    Commit the changes:
+    If the changes are complete and logically grouped, you can commit them to the current branch using git commit -m "Your commit message". This saves the changes permanently in the branch's history.
+    Stash the changes:
+    If the changes are not yet ready for a commit but you need to switch branches temporarily, you can use git stash. This command saves your uncommitted changes (both staged and unstaged) to a temporary storage area called the "stash" and reverts your working directory to the last commit. You can then switch branches and later apply the stashed changes back to your branch (or even a different branch) using git stash apply or git stash pop.
+
+git stash save 'msg'
+git stash list 
+git stash apply (@0,1)
+git stash pop-> stash applied and poped
+git stash drop ->direch delete
+git stash clear -> delete all
+
+
+
+tag creation (your sticky note)
+git tag -a tagname -m 'message'
+tag to a commit id -> git tag tagname commitid
+
+git tag push origin or delete
+usuall used on opensources 
+
+
+7. git rebase reflog
+
+git rebase is used to change base of a branch 
+its due to unwanted and more commits
+ensure you are on the branch you want to rebase(not main/master)
+git rebase master -> when u merge a perfect branch instead merge master to it by rebase
+
+
+
+
+git reflog
+alll history 
+
+
+
+git reset --hard commit_id / HEAD@{1}
+
+
+git fetch
+
+    Purpose:
+    git fetch downloads commits, files, and refs from a remote repository into your local Git repository.
+    Effect:
+    It updates your local copy of the remote branches (e.g., origin/main), but it does not modify your current local branch or working directory.
+    Use Case:
+    You use git fetch when you want to see what changes have occurred on the remote without immediately integrating them into your current work. This allows you to review the changes before deciding to merge them. 
+
+git pull
+
+    Purpose:
+    git pull is a combination of git fetch and git merge. It downloads the changes from the remote repository and then automatically attempts to merge those changes into your current local branch. 
+
+Effect:
+It updates your local copy of the remote branches and then immediately applies those changes to your active local branch and working directory.
+Use Case:
+You use git pull when you are ready to incorporate the latest changes from the remote repository directly into your current working branch, assuming there are no conflicts or you are confident about the merge. 
+
+
+-------------------Github--------------------------
+setuping ssh key
+follow from github!!!
