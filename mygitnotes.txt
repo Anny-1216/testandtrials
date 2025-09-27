@@ -156,3 +156,10 @@ You use git pull when you are ready to incorporate the latest changes from the r
 -------------------Github--------------------------
 setuping ssh key
 follow from github!!!
+
+git remote -v -> check remote connection if already exists if not gives empty
+
+git remote add origin 'link of git repo'
+git branch -M main renaming our branch to main
+
+how to create git repo from terminal
